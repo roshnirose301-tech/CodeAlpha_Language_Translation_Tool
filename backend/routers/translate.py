@@ -98,7 +98,7 @@ async def translate(req: TranslateRequest):
 
     return TranslateResponse(
         translated_text=data["translation"].strip(),
-        source_lang=req.source_lang,
+        source_lang=detected or req.source_lang,
         target_lang=req.target_lang,
         detected_language=(
             detected if req.source_lang == "auto" else req.source_lang
